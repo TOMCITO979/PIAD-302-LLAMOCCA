@@ -1,0 +1,14 @@
+echo "# PIAD-302-LLAMOCCA" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M mainPIAD-302LLAMOCCA
+git remote add origin 
+git push -u origin main
+
+git remote add origin https://github.com/TOMCITO979/PIAD-302-LLAMOCCA.git
+git branch -M main
+git push -u origin main
+
+git config --global user.email "1642029@senati.pe"
+git config --global user.name "JEAMPIER LLAMOCCA"
