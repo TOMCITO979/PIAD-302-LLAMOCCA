@@ -1,0 +1,156 @@
+select * from Employees
+
+select el.EmployeeID, el.LastName,e2.LastName 'Reporta A' from Employees el left join Employees e2
+on el.EmployeeID = e2.ReportsTo
+
+select * from Employees
+where BirthDate = '1948-12-08'	
+
+select o.ShipName, count(*) 'cantidad' from orders o -- 1
+inner join customers c -- 2
+on o.CustomerID = c.CustomerID -- 3
+
+-- CREAR UN STORE PROCEDURE PARA SUMAR 
+-- EJEMPLO: COMO CREAR UN PROCEDIMIENTO ALMACENADO 
+CREATE PROC SumarNumeros
+(
+   @numero1 int,
+   @numero2 int
+)
+As
+  print '' + @numero1 + @numero2 + '';
+
+  --EJEMPLO: EJECUTAR EL PROCEDIMIENTO ALMACENADO CREADO 
+  EXEC SumarNumeros 100, 200;
+
+  --CREAR 4 PROCEDIMIENTOS ALMACENADOS: RESTAR, MULTIPLICAR, DIVIDIR, POTENCIAR 
+
+  -- Restar
+CREATE PROC RestarNumeros
+(
+   @numero1 INT,
+   @numero2 INT
+)
+AS
+BEGIN
+   PRINT 'La resta es: ' + CAST(@numero1 - @numero2 AS VARCHAR(20));
+END
+
+EXEC RestarNumeros 200, 50;
+
+-- Multiplicar
+CREATE PROC MultiplicarNumeros
+(
+   @numero1 INT,
+   @numero2 INT
+)
+AS
+BEGIN
+   PRINT 'La multiplicación es: ' + CAST(@numero1 * @numero2 AS VARCHAR(20));
+END
+
+EXEC MultiplicarNumeros 10, 5;
+
+-- Dividir (validando que no se divida entre cero)
+CREATE PROC DividirNumeros
+(
+   @numero1 INT,
+   @numero2 INT
+)
+AS
+BEGIN
+   IF @numero2 = 0
+      PRINT 'Error: División por cero no está permitida.'
+   ELSE
+      PRINT 'La división es: ' + CAST(CAST(@numero1 AS FLOAT) / @numero2 AS VARCHAR(20));
+END
+
+EXEC DividirNumeros 100, 4;
+
+-- Potenciar (elevar @numero1 a la potencia de @numero2)
+CREATE PROC PotenciarNumeros
+(
+   @numero1 FLOAT,
+   @numero2 FLOAT
+)
+AS
+BEGIN
+   DECLARE @resultado FLOAT;
+   SET @resultado = POWER(@numero1, @numero2);
+   PRINT 'La potencia es: ' + CAST(@resultado AS VARCHAR(50));
+END
+
+EXEC PotenciarNumeros 4, 3;
+
+--Sumar
+ALTER PROC SumarNumeros
+(
+   @numero1 INT,
+   @numero2 INT
+)
+AS
+BEGIN
+   SELECT @numero1 + @numero2 AS Resultado;
+END
+GO
+
+ EXEC SumarNumeros 100, 200;
+
+ -- Restar
+ALTER PROC RestarNumeros
+(
+   @numero1 INT,
+   @numero2 INT
+)
+AS
+BEGIN
+   SELECT @numero1 - @numero2 AS Resultado;
+END
+GO
+
+EXEC RestarNumeros 200, 50;
+
+-- Multiplicar
+ALTER PROC MultiplicarNumeros
+(
+   @numero1 INT,
+   @numero2 INT
+)
+AS
+BEGIN
+   SELECT @numero1 * @numero2 AS Resultado;
+END
+GO
+
+EXEC MultiplicarNumeros 10, 5;
+
+-- Dividir (con validación para no dividir entre cero)
+ALTER PROC DividirNumeros
+(
+   @numero1 INT,
+   @numero2 INT
+)
+AS
+BEGIN
+   IF @numero2 = 0
+      SELECT 'Error: División por cero no permitida.' AS Resultado;
+   ELSE
+      SELECT CAST(@numero1 AS FLOAT) / @numero2 AS Resultado;
+END
+GO
+
+EXEC DividirNumeros 100, 4;
+
+-- Potenciar
+ALTER PROC PotenciarNumeros
+(
+   @numero1 FLOAT,
+   @numero2 FLOAT
+)
+AS
+BEGIN
+   SELECT POWER(@numero1, @numero2) AS Resultado;
+END
+GO
+
+EXEC PotenciarNumeros 2, 3;
